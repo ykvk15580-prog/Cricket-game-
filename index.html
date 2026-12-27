@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cricket League 3D Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. मैच स्टार्ट और टॉस स्क्रीन (Cricket League स्टाइल) -->
+    <div id="start-screen">
+        <div class="logo-card">
+            <h1>CRICKET LEAGUE <span>3D</span></h1>
+            <p>1v1 तेज़ 2-ओवर मुकाबला</p>
+            <div class="vs-box">
+                <div class="player-card">
+                    <div class="avatar">🇮🇳</div>
+                    <span>आप (INDIA)</span>
+                </div>
+                <div class="vs-badge">VS</div>
+                <div class="player-card">
+                    <div class="avatar">🇦🇺</div>
+                    <span>प्रो प्लेयर (AUS)</span>
+                </div>
+            </div>
+            <button id="play-btn" onclick="startMatch()">मैच शुरू करें (PLAY 1v1)</button>
+        </div>
+    </div>
+
+    <!-- 2. टॉप स्कोरबोर्ड HUD -->
+    <div id="top-hud" style="display: none;">
+        <div class="team-pill ind-pill">
+            <span class="t-flag">🇮🇳</span>
+            <div class="t-data">
+                <span class="t-name">आप</span>
+                <span id="my-score">0/0</span>
+            </div>
+        </div>
+
+        <div class="center-pill">
+            <div id="overs-display">ओवर: 0.0 / 2.0</div>
+            <div id="status-display">1st पारी - बैटिंग</div>
+            <div class="ball-dots" id="ball-history"></div>
+        </div>
+
+        <div class="team-pill opp-pill">
+            <div class="t-data" style="text-align: right;">
+                <span class="t-name">विरोधी</span>
+                <span id="opp-score">--</span>
+            </div>
+            <span class="t-flag">🇦🇺</span>
+        </div>
+    </div>
+
+    <!-- 3. टाइमिंग और स्पीड मीटर -->
+    <div id="feedback-banner"></div>
+    <div id="speed-gun" style="display: none;">गति: <span id="ball-speed">135</span> KM/H</div>
+
+    <!-- 4. बैटिंग कंट्रोल (जॉयस्टिक + शॉट बटन) -->
+    <div id="batting-ui" class="bottom-controls" style="display: none;">
+        <div class="joystick-area">
+            <div class="dir-pad">
+                <button class="pad-btn" onclick="aimShot(-0.7, this)">↖️ फाइन लेग</button>
+                <button class="pad-btn active" onclick="aimShot(0, this)">⬆️ स्ट्रेट</button>
+                <button class="pad-btn" onclick="aimShot(0.7, this)">↗️ कवर ड्राइव</button>
+            </div>
+        </div>
+        <div class="action-buttons">
+            <button class="shot-btn ground-btn" onclick="playShot(false)">ग्राउंड शॉट (4)</button>
+            <button class="shot-btn loft-btn" onclick="playShot(true)">लॉफ्ट शॉट (6)</button>
+        </div>
+    </div>
+
+    <!-- 5. बॉलिंग कंट्रोल (टप्पा सेट करें + स्विंग चुनें) -->
+    <div id="bowling-ui" class="bottom-controls" style="display: none;">
+        <div class="bowl-instruction">पिच पर टप्पा चुनें और बॉल डालें:</div>
+        <div class="dir-pad">
+            <button class="pad-btn" onclick="moveMarker(-0.4)">⬅️ बाएं</button>
+            <button class="pad-btn" onclick="moveMarker(0)">🎯 स्टंप लाइन</button>
+            <button class="pad-btn" onclick="moveMarker(0.4)">➡️ दाएं</button>
+        </div>
+        <div class="action-buttons">
+            <button class="bowl-btn inswing" onclick="deliverBall('inswing')">इन-स्विंग</button>
+            <button class="bowl-btn yorker" onclick="deliverBall('yorker')">तेज़ यॉर्कर</button>
+            <button class="bowl-btn outswing" onclick="deliverBall('outswing')">आउट-स्विंग</button>
+        </div>
+    </div>
+
+    <!-- 3D स्टेडियम कैनवास -->
+    <div id="canvas-wrap"></div>
+
+    <!-- सही और वर्किंग Three.js CDN लिंक -->
+    <script src="https://cloudflare.com"></script>
+    <script src="game.js"></script>
+</body>
+</html>
